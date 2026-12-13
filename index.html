@@ -112,6 +112,17 @@ table.bench small{display:block;color:var(--ink3);font-size:13px}
 .ei p{margin:0;color:var(--ink2);font-size:16px}
 .ico{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accsoft);border:1px solid #B5D6C7;color:var(--acc2);display:flex;align-items:center;justify-content:center}
 /* form */
+.est{display:grid;grid-template-columns:minmax(280px,1fr) 1.25fr;gap:28px;align-items:start}
+.est form{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:24px}
+.est label{display:block;font-weight:600;font-size:14.5px;margin:0 0 5px}
+.est .f{margin:0 0 16px}.est .f:last-child{margin:0}
+.est input,.est select{width:100%;font:16px/1.4 var(--sans);padding:10px 12px;border:1px solid var(--rule);border-radius:7px;background:#fff;color:var(--ink)}
+.est .hint{font-size:13.5px;color:var(--ink3);margin-top:4px}
+.est .out{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:8px 24px 22px}
+.est .outs{display:grid;grid-template-columns:1fr 1fr}
+.est .outs .stat b{font-size:30px}
+.est .why{font-size:15px;color:var(--ink2);margin:6px 0 14px}
+@media (max-width:860px){.est{grid-template-columns:1fr}.est .outs{grid-template-columns:1fr}.est .outs .stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
 form.req{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:28px}
 form.req label{display:block;font-weight:600;font-size:14.5px;margin:0 0 5px}
 form.req input,form.req select,form.req textarea{width:100%;font:16px/1.4 var(--sans);padding:10px 12px;border:1px solid var(--rule);border-radius:7px;background:#fff;color:var(--ink)}
@@ -221,7 +232,7 @@ footer .src{margin:24px 0 0;font-size:13px;color:#93B6A8;border-top:1px solid rg
     <li>Idle cash, overdraft or collateral has become more expensive</li>
     <li>You report intraday liquidity under BCBS 248 and want to show it is well managed</li>
   </ul>
-  <p class="dnote" style="font-size:15.5px">Where a bank has ample free collateral, every sensible method already needs very little cash, so the gain there is small. The free trial shows within a week what it means for your own account.</p>
+  <p class="dnote" style="font-size:15.5px">If your bank already has plenty of collateral to cover its payments during the day, it needs little cash however the payments are ordered, so the Sequencer frees less cash there. The free trial shows within a week what it can do for your own account.</p>
 </div></section>
 
 <section id="fit" class="alt"><div class="wrap">
@@ -325,18 +336,43 @@ footer .src{margin:24px 0 0;font-size:13px;color:#93B6A8;border-top:1px solid rg
     </tbody>
   </table>
   </div>
-  <p class="dnote">Lowest safe opening balance, average of 3 test desks per bank type. With ample collateral every managed method needs very little cash, so the Sequencer's value is greatest where intraday liquidity is scarce or costly.</p>
+  <p class="dnote">Lowest safe opening balance, average of 3 test desks per bank type. With ample collateral, a bank needs very little cash with any method except paying in arrival order, so the Sequencer's value is greatest where intraday liquidity is scarce or costly.</p>
   <ul class="method">
     <li>24 simulated bank desks of large-value US dollar payments, built from published Federal Reserve and BIS statistics on payment size, timing and intraday liquidity use, for four bank types.</li>
     <li>Settings for every method were chosen on desks with past years' payment timing, then everything was tested on later years' timing without retuning.</li>
     <li>On none of the 12 test desks did the Sequencer need more cash than the priority queue or current practice.</li>
     <li>On stress days at the same cash (late incoming payments, a large unexpected outflow), it kept as many or more days free of overdraft, more in 7 of 9 cases, with the same on-time rate.</li>
     <li>For a bank paying through a correspondent, the yearly cost of its intraday liquidity (cash held idle, overdraft charges and credit fees) is about $2.1M lower than with current practice and $1.1M lower than with a priority queue, valuing idle cash at 4% a year.</li>
-    <li>Bank payment records are not public, so the test desks are simulated. The free trial runs the same comparison on your own past days.</li>
+    <li>Bank payment records are not public, so the test desks are simulated. The free trial runs the same comparison on your own past days, and the <a href="#estimate">estimate below</a> gives a first range.</li>
   </ul>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section id="estimate" class="alt"><div class="wrap">
+  <p class="kicker">Estimate</p>
+  <h2>What could it be worth to your bank?</h2>
+  <p class="lead">A first, indicative range from three figures you know. Your free trial replaces it with the exact figure from your own past days.</p>
+  <div class="est">
+    <form id="estForm" onsubmit="return false">
+      <div class="f"><label for="eOpen">Opening balance you usually hold on the account (USD millions)</label><input id="eOpen" type="number" min="1" step="1" value="55" inputmode="decimal"><div class="hint">For one settlement account, e.g. your USD account at a correspondent.</div></div>
+      <div class="f"><label for="eCost">Cost of cash held idle (% a year)</label><input id="eCost" type="number" min="0" max="20" step="0.25" value="4" inputmode="decimal"><div class="hint">What the cash would earn elsewhere, e.g. the overnight rate.</div></div>
+      <div class="f"><label for="eKind">How easy is intraday liquidity for this account?</label><select id="eKind">
+        <option value="scarce">Scarce or costly</option>
+        <option value="some">In between</option>
+        <option value="ample">Ample</option></select><div class="hint" id="eKindHint"></div></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="outs">
+        <div class="stat"><b id="eFreed">–</b><span>Opening balance that could be freed</span></div>
+        <div class="stat"><b id="eValue">–</b><span>Value per year, at your cost of idle cash</span></div>
+      </div>
+      <p class="why" id="eWhy"></p>
+      <a class="btn primary" href="#trial">Get your exact figure: free 7-day trial</a>
+      <p class="dnote" style="margin-top:14px">Indicative only, not a promise of results. The range is deliberately cautious, drawn from the benchmark above and from reviews of fictional banks, and results differ from bank to bank and from day to day. The trial measures the figure on your own past days, from anonymised statements only.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
   <div class="g2" style="align-items:start">
     <div>
       <p class="kicker">Reports</p>
@@ -495,6 +531,27 @@ footer .src{margin:24px 0 0;font-size:13px;color:#93B6A8;border-top:1px solid rg
       `Institution type: ${v('fType')}`, `Account to review: ${v('fAcc')}`, '', v('fMsg'), '', 'I agree that Viscous Time Technologies may contact me about this request.'].join('\n');
     location.href = `mailto:info.liquidity@vtt-tech.com?subject=${encodeURIComponent('Trial request: Intraday Liquidity Sequencer - ' + v('fCo'))}&body=${encodeURIComponent(body)}`;
   });
+})();
+
+(() => {
+  const R = { scarce: [0.10, 0.25], some: [0.03, 0.10], ample: [0, 0.03] };
+  const HINT = { scarce: 'We hold extra cash so payments are not held up, or the credit line is small or expensive.', some: 'A credit line or some collateral usually covers the day.', ample: 'Plenty of collateral: cash is rarely a constraint.' };
+  const WHY = { scarce: 'Where cash is scarce or costly, the Sequencer frees the most: flexible payments wait briefly for incoming funds instead of being covered by cash held all day.',
+    some: 'With a credit line that usually covers the day, part of the gain comes as less use of the line and fewer payments held up, rather than as freed cash.',
+    ample: 'With ample collateral, little cash is freed: the value is in steadier throughput and less use of the credit line.' };
+  const $ = id => document.getElementById(id);
+  const m = v => v >= 100 ? `$${Math.round(v)}M` : `$${v.toFixed(1)}M`;
+  const k = v => v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v / 1e3)}k`;
+  function upd() {
+    const open = Math.max(0, +$('eOpen').value || 0), cost = Math.max(0, +$('eCost').value || 0) / 100, [lo, hi] = R[$('eKind').value];
+    const yr = x => x * 1e6 * cost * 252 / 360;
+    if (!open) { $('eFreed').textContent = '–'; $('eValue').textContent = '–'; $('eKindHint').textContent = HINT[$('eKind').value]; return; }
+    $('eFreed').textContent = lo === 0 ? `up to ${m(open * hi)}` : `${m(open * lo)} to ${m(open * hi)}`;
+    $('eValue').textContent = lo === 0 ? `up to ${k(yr(open * hi))}` : `${k(yr(open * lo))} to ${k(yr(open * hi))}`;
+    $('eWhy').textContent = WHY[$('eKind').value]; $('eKindHint').textContent = HINT[$('eKind').value];
+  }
+  ['eOpen', 'eCost', 'eKind'].forEach(id => $(id).addEventListener('input', upd));
+  upd();
 })();
 </script>
 </body>
