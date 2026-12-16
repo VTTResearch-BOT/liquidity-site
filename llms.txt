@@ -1,0 +1,32 @@
+# Intraday Liquidity Sequencer by Viscous Time Technologies
+
+> Software that plans when each outgoing payment of the day should be released, so a bank or payment institution meets every deadline with a lower opening balance and less use of its intraday credit line. It advises; the bank's treasury desk keeps every release decision.
+
+## What it does
+
+- Plans a release time for every outgoing payment of the day. Time-critical payments (FX settlement, securities, trade finance) go on time; flexible payments follow the incoming funds and wait no longer than the bank allows.
+- Re-plans through the day as payments arrive late, new payments come in or large outflows move, and explains every "release now" or "hold" in plain words.
+- Reports the lowest safe opening balance, the cash freed and its yearly value, and the BCBS 248 intraday liquidity figures. Results come as a PDF report, a CSV release plan and JSON.
+- Deterministic: the same data always gives the same plan, computed in milliseconds.
+
+## Who it is for
+
+- Banks paying through a correspondent (nostro accounts).
+- Direct participants in Fedwire, T2, CHAPS and other real-time systems whose collateral is limited or costly.
+- Payment and e-money institutions that prefund their settlement accounts.
+
+## Validated results (simulated test desks built from published Federal Reserve and BIS statistics)
+
+- 28-31% less opening cash than current bank practice where intraday liquidity is scarce, at the same safety and on-time rate.
+- Never more cash than a priority queue or current practice on any of the 12 test desks.
+- About $2.1M a year lower intraday liquidity cost than current practice for a bank paying about $1.4B a day through a correspondent.
+- Settings calibrated on past years' payment timing and tested on later years without retuning.
+
+## Trial and contact
+
+- Free 7-day hosted trial: a liquidity review of the institution's own past business days (anonymised amounts, times and payment types only) and a live session. Trials are requested by e-mail; each institution receives its own access key.
+- Data is anonymised, used only for the trial and deleted when it ends.
+- Pilots and licences are quoted on request.
+- Product page: https://liquidity.vtt-tech.com/
+- Company: https://vtt-tech.com/
+- Contact: info.liquidity@vtt-tech.com
