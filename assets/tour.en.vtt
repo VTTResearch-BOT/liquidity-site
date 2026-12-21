@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:05.690
+This is the Intraday Liquidity Sequencer, by Viscous Time
+Technologies.
+
+00:00:05.970 --> 00:00:12.640
+It plans when each outgoing payment of the day should go, so
+your bank pays on time, with less cash held.
+
+00:00:13.400 --> 00:00:19.020
+Here is one business day of a fictional bank that pays US
+dollars through a New York correspondent.
+
+00:00:19.340 --> 00:00:21.410
+Orange is the day as it happened.
+
+00:00:21.640 --> 00:00:24.930
+Green is the same payments, released by the Sequencer.
+
+00:00:25.310 --> 00:00:30.650
+Time-critical payments go on time, and flexible payments
+follow the incoming funds.
+
+00:00:35.910 --> 00:00:40.670
+In a fair benchmark, built from published Federal Reserve
+and BIS statistics,
+
+00:00:40.820 --> 00:00:48.710
+the Sequencer needed 28 to 31% less opening cash than
+current practice, where intraday liquidity is scarce.
+
+00:00:50.310 --> 00:00:53.910
+You can try it on your own data, with a free 7-day trial.
+
+00:00:54.120 --> 00:00:57.480
+Sign in with your access key, and accept the trial terms.
+
+00:00:58.660 --> 00:01:00.550
+Start with a liquidity review.
+
+00:01:00.800 --> 00:01:07.070
+Fill in the workbook with the statements of past business
+days, using anonymised data only, and upload it.
+
+00:01:14.280 --> 00:01:18.305
+In about a minute, the review shows the opening balance your
+days would have
+
+00:01:18.305 --> 00:01:22.700
+needed with the Sequencer, against what your own timing
+needed, and what you held.
+
+00:01:22.940 --> 00:01:29.280
+Choose how long flexible payments may wait, then download
+the PDF report and a morning release plan.
+
+00:01:34.660 --> 00:01:36.900
+Next, open a live session.
+
+00:01:37.130 --> 00:01:39.920
+Replay one of your own days on a fast clock.
+
+00:01:40.110 --> 00:01:46.720
+Payments arrive at the times they actually did, and the
+Sequencer re-plans the rest of the day after every change.
+
+00:01:52.230 --> 00:01:58.720
+For each payment in the queue, it advises: release now, or
+hold until a given time, with the reason.
+
+00:01:58.970 --> 00:02:01.860
+Your treasury desk keeps every release decision.
+
+00:02:09.280 --> 00:02:14.630
+Or key in today's payments on the live desk, and close the
+session for a report of the day.
+
+00:02:17.920 --> 00:02:23.220
+Request your free trial at liquidity.vtt-tech.com
